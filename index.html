@@ -86,6 +86,26 @@ html{scroll-behavior:auto}.app-shell{display:grid;grid-template-columns:218px mi
 .principle-source summary{cursor:pointer;font-weight:650}
 .principle-card-name{font-size:17px;color:var(--leaf);font-weight:700}
 @media(max-width:760px){.principle-overview .principle-key,.principle-answers{grid-template-columns:1fr}.principle-choices{grid-template-columns:1fr}}
+
+/* V17: one group, one entry grid; preserve full detail routes */
+.unified-overview{padding:clamp(16px,2.3vw,25px);margin:8px 0 12px}
+.unified-overview h3{font-size:clamp(23px,2.6vw,30px);margin:0 0 8px}
+.unified-intro{margin:0 0 18px;font-size:16px;line-height:1.65;color:#33463b;border-bottom:1px solid var(--line);padding-bottom:12px}
+.unified-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0}
+.unified-grid .unified-card{display:flex;flex-direction:column;gap:7px;min-height:220px;padding:16px 15px;border:1px solid var(--line);border-radius:13px;background:var(--white);text-decoration:none;outline-offset:2px;color:var(--ink)}
+.unified-grid .unified-card:hover,.unified-grid .unified-card:focus-visible{border-color:var(--leaf);outline:2px solid var(--leaf)}
+.unified-grid .unified-title{font-size:19px;font-weight:750;line-height:1.45;color:#203a2c;overflow-wrap:anywhere}
+.unified-grid .unified-code{font-size:14px;color:#425b48;overflow-wrap:anywhere}
+.unified-grid .unified-example{font-size:15px;line-height:1.6;margin:0;color:var(--ink)}
+.unified-grid .unified-use{font-size:14px;line-height:1.55;margin:0;color:#4d6154}
+.unified-grid .unified-open{margin-top:auto;padding-top:7px;color:var(--leaf);font-size:14px;font-weight:650}
+.unified-grid .unified-badge{font-size:13px;line-height:1.5;font-weight:700;border-radius:7px;padding:5px 8px}
+.unified-grid .unified-arena .unified-badge{background:#f7e6c8;color:#6a4618}
+.unified-grid .unified-swarm .unified-badge{background:#dcebc9;color:#254e32}
+.unified-grid .unified-arena{border-top:4px solid #ac7333}
+.unified-grid .unified-swarm{border-top:4px solid #4e7440}
+@media(max-width:1130px){.unified-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.unified-grid{grid-template-columns:1fr}.unified-grid .unified-card{min-height:0}}
 </style></head><body><a href="#choose" class="skip">跳到任务导航</a><div class="app-shell"><nav class="app-rail" aria-label="工作区导航"><a href="#home" class="app-brand"><span aria-hidden="true">🥔</span><span>土豆工作室<small>离线学习与实练</small></span></a><div class="rail-links"><a href="#home" data-nav="home"><span>01</span> 首页</a><a href="#index" data-nav="index"><span>02</span> Skill 图鉴</a><a href="#lab" data-nav="lab"><span>03</span> 案例实练</a><a href="#builder" data-nav="builder"><span>04</span> 任务编写</a><a href="#acceptance" data-nav="acceptance"><span>05</span> 验收对账</a></div><p class="rail-note">单文件离线 · 切换工作区时保留当前输入</p></nav>
 <main id="workspace">
 <section class="hero" id="hero-view" data-view="home" aria-labelledby="top-title"><div class="hero-copy"><span class="mono">POTETO FIELD GUIDE / CL 安装版</span><h1 id="top-title">把事<br><em>做对。</em></h1><p class="lead">一本能在浏览器里直接操作的土豆姐 Skill 图鉴。选案例、动手判断、当场看回执，不必另开大模型。</p><div class="actions"><a class="pill primary" href="#choose">按任务选 Skill ↗</a><a class="pill" href="#builder">写任务说明</a><a class="pill" href="#acceptance">验收对账</a><a class="pill" href="#index">翻 Skill 图鉴</a><a href="index.html" download="土豆工作室-离线工作区版.html" class="pill" id="offline">下载离线版 ↓</a></div></div><div class="hero-art"><svg viewBox="0 0 500 465" role="img" aria-label="一颗土豆沿着从想法驶向可核验结果的轨道"><defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#375a3f" opacity=".35"/></pattern></defs><g fill="none" stroke="#d5ed8b" opacity=".66"><ellipse cx="252" cy="223" rx="211" ry="120" transform="rotate(-24 252 223)" stroke-dasharray="3 6"/><ellipse cx="252" cy="223" rx="165" ry="152"/></g><path d="M150 108C212 63 260 108 307 123C357 139 390 167 379 224C371 271 341 311 287 340C242 364 188 345 153 308C120 274 92 230 102 187C109 153 122 131 150 108Z" fill="#d5ed8b" stroke="#162721" stroke-width="4"/><path d="M150 108C212 63 260 108 307 123C357 139 390 167 379 224C371 271 341 311 287 340C242 364 188 345 153 308C120 274 92 230 102 187C109 153 122 131 150 108Z" fill="url(#dots)"/><g fill="none" stroke="#2e533b" stroke-width="4" stroke-linecap="round"><path d="M148 179q14-13 28-3m119-26q11-9 23 1m18 100q11 1 16-8m-181 43q-8-2-12-14m66 27q24 10 42-12"/><path d="M206 218q9-13 18-10m45-7q11-10 21 0m-51 28q13 9 24-5"/></g><g fill="#f1eddf" font-family="monospace" font-size="13" font-weight="bold"><text x="37" y="70">01 / ASK</text><text x="355" y="82">02 / ROUTE</text><text x="330" y="392">03 / PROVE</text></g><path d="M422 218v42m-21-21h42M75 314v30m-15-15h30" stroke="#e3815f" stroke-width="3"/><circle cx="378" cy="323" r="9" fill="#ea805a"/></svg><div class="artlabel mono"><span>FROM ASK TO EVIDENCE</span><span>图 01 / 工作方法</span></div></div></section>
@@ -149,10 +169,10 @@ function radio(field,name,val,desc,onchange,checked=false){
 }
 function renderCatalog(forced=null,target=$('catalog')){
  const q=$('find').value.trim().toLowerCase().replace(/^\$/,'');
- const results=skills.filter(x=>forced?x[1]===forced:(group==='全部'||group===x[0])&&(x.join(' ')+specs[x[1]].join(' ')).toLowerCase().includes(q));
+ const results=skills.filter(x=>forced?x[1]===forced:(group==='全部'||group===x[0])&&(x.join(' ')+specs[x[1]].join(' ')+(beginnerGuide[x[1]]?beginnerGuide[x[1]].when:'')+(principleGuide[x[1]]?principleGuide[x[1]].idea:'')).toLowerCase().includes(q));
  if(!forced)$('count').textContent=results.length+' / '+skills.length+' 项';const frag=document.createDocumentFragment();
- if(!forced&&group==="接续与规划")frag.append(buildBeginnerOverview());
- if(!forced&&group==="精选原则")frag.append(buildPrincipleOverview());
+ if(!forced&&group==="接续与规划"){target.replaceChildren(buildBeginnerOverview(results));return}
+ if(!forced&&group==="精选原则"){target.replaceChildren(buildPrincipleOverview(results));return}
  for(const [g,id,why,sample] of results){
   const d=el('details',null,'card'), s=el('summary');d.dataset.skill=id;if(principleGuide[id]){d.classList.add('principle-card');s.append(el('span','原则 · '+principleGuide[id].label,'principle-card-name'),el('div',principleGuide[id].cue,'cat-note'));d.append(s,buildPrincipleLesson(id));frag.append(d);continue} s.append(el('code','$'+id),el('div',why,'cat-note'));d.append(s);
   const dl=el('dl');for(const [i,label] of ['怎么做','产出什么','怎样验收'].entries())dl.append(el('dt',label),el('dd',specs[id][i]));d.append(dl);d.append(buildMechanics(id));
@@ -214,12 +234,13 @@ const spotlight={
  'bro': ['助手上一条：「PRD 未通过 V1.1，14 项缺少同版实证，不具备转正条件。」','保留「14 项」和「缺证」，把「同版实证」「转正条件」说成日常语言。','「这份文档还不能定稿。还有 14 项没在这一版文件上核实。」','同一事实更容易读懂；没有重新调查，也没有把「没核实」写成「核实不通过」。']
 };
 
-function buildPrincipleOverview(){
- const box=el('section',null,'principle-overview');
- box.append(el('span','不是另外一种工具','tag'),el('h3','7 条做事的好习惯'),el('p','Skill 像一本做事说明书，原则像脑子里的判断尺。做任何事情时，AI 都可以想起合适的原则，并用它选更好的做法。'));
- const key=el('div',null,'principle-key');for(const [title,body] of [['Skill：告诉你怎么做','像说明书：要做纸船，按步骤折纸。'],['原则：告诉你怎样做得更好','像好习惯：说纸船能浮之前，实际把它放进水里试。']]){const n=el('div');n.append(el('h4',title),el('p',body));key.append(n)}box.append(key,el('p','不需要为了原则另开一个助手或更换模型，也不需要每条都点名。遇到相应情形时，AI 可以使用它来判断。','principle-thought'));
- const cards=el('div',null,'principle-choices');for(const [id,g] of Object.entries(principleGuide)){const a=el('a',null,'principle-link');a.href='#skill-'+id;a.append(el('strong',g.label),el('span',g.cue));cards.append(a)}
- box.append(el('h4','你遇到哪种情况？'),cards);return box
+function buildPrincipleOverview(results){
+ const box=el('section',null,'principle-overview unified-overview');
+ box.append(el('h3','遇到哪种情况？'),el('p','Skill 像做事说明书；原则像判断尺，帮助 AI 选更好的做法。遇到合适的情形就想起原则，不需要另开助手或更换模型。','unified-intro'));
+ const grid=el('div',null,'unified-grid principle-choices');
+ for(const [,id] of results){const g=principleGuide[id],a=el('a',null,'unified-card principle-link');a.href='#skill-'+id;a.dataset.skill=id;
+ a.append(el('strong',g.label,'unified-title'),el('p',g.cue,'unified-use'),el('p',g.idea,'unified-example'),el('span','查看讲解 · 做个判断题','unified-open'));grid.append(a)}
+ box.append(grid);if(!results.length)box.append(el('p','没找到对应的原则，试试其他关键词。','hint'));return box
 }
 function buildPrincipleLesson(id){
  const g=principleGuide[id],section=el('section',null,'principle-lesson lesson');section.dataset.principleGuide=id;
@@ -237,20 +258,15 @@ function buildPrincipleLesson(id){
  const source=el('details',null,'principle-source');source.append(el('summary','查看原原则的名称和规则依据'),el('code',id),el('p',g.source),el('p','依据：原版 '+id+'/SKILL.md 的规则内容。生活类比与选项是教学改写，不是原文步骤。'));section.append(source);
  return section;
 }
-function buildBeginnerOverview(){
- const box=el('section',null,'beginner-overview');
- box.append(el('span','从零开始','tag'),el('h3','8 个工具，就像做作业的 8 种方法'),el('p','不用先懂编程。先看自己想解决哪件事，再点对应的工具。','lesson-intro'));
- const trio=el('div',null,'beginner-three');
- for(const [icon,title,body] of [['脑','模型 = AI的大脑','决定它怎样分析和写答案。不同模型像不同种类的脑。'],['人','Agent = 做事的小助手','一个模型可以开出多个独立助手，就像同一种大脑的几个同学。'],['法','Skill = 做事说明书','告诉助手先做什么、怎样检查、什么时候算完成。']]){
-  const tile=el('div',null,'beginner-tile');tile.append(el('span',icon,'beginner-icon'),el('h4',title),el('p',body));trio.append(tile)
- }
- box.append(trio,el('p','多助手 ≠ 多模型。几个助手都可以用同一个模型；只有实际可用并运行不同模型，才叫多模型。下面两个工具最容易混淆：','beginner-callout'));
- const comp=el('div',null,'beginner-compare');
- for(const [s,title,desc] of [['arena','同题比赛','几个人都做同一道题 → 评选最好答案'],['swarm','分工合作','几个人做不同部分 → 汇总成完整作业']]){const a=el('a',null,'beginner-option');a.href='#skill-'+s;a.append(el('strong',title+' · $'+s),el('span',desc));comp.append(a)}
- box.append(comp);
- const grid=el('div',null,'beginner-choices');
- for(const [id,x] of Object.entries(beginnerGuide)){const a=el('a',null,'beginner-choice');a.href='#skill-'+id;a.append(el('strong',x.label),el('code','$'+id));grid.append(a)}
- box.append(el('h4','我现在想做哪件事？'),grid);return box
+function buildBeginnerOverview(results){
+ const box=el('section',null,'beginner-overview unified-overview');
+ box.append(el('h3','想做哪件事？'),el('p','模型是 AI 的大脑，Agent 是干活的小助手，Skill 是做事说明书。多个助手可以用同一个模型，不等于调用多个模型。','unified-intro'));
+ const grid=el('div',null,'unified-grid beginner-choices');
+ for(const [,id] of results){const x=beginnerGuide[id];const a=el('a',null,'unified-card beginner-choice');a.href='#skill-'+id;a.dataset.skill=id;
+ const code=el('code','$'+id,'unified-code'); a.append(el('strong',x.label,'unified-title'),code);
+ if(id==='arena'||id==='swarm'){a.classList.add(id==='arena'?'unified-arena':'unified-swarm');a.append(el('span',id==='arena'?'同题比赛 · 都做同一道题，选出最好答案':'分工合作 · 各做不同部分，合成完整结果','unified-badge'))}
+ a.append(el('p',x.one,'unified-example'),el('p','适合：'+x.when,'unified-use'),el('span','查看讲解','unified-open'));grid.append(a)}
+ box.append(grid);if(!results.length)box.append(el('p','没找到对应的工具，试试其他关键词。','hint'));return box
 }
 function buildBeginnerMechanics(id){
  const x=beginnerGuide[id];const section=el('section',null,'beginner-lesson lesson');
@@ -615,7 +631,8 @@ function paintRoute(hash,focus){
  }
  document.title=label+' · 土豆工作室';
  if(focus&&heading){
-  const previousCard=restore?Array.from($('catalog').querySelectorAll('details[data-skill]')).find(c=>c.dataset.skill===previousSkill)?.querySelector('summary'):null;
+  const previousEntry=restore?Array.from($('catalog').querySelectorAll('[data-skill]')).find(c=>c.dataset.skill===previousSkill):null;
+  const previousCard=previousEntry?.matches('a')?previousEntry:previousEntry?.querySelector('summary');
   if(previousCard){previousCard.focus({preventScroll:true});}else{heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});}
  }
  if(r.section){$(r.section)?.scrollIntoView({block:'start'});}
