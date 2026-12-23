@@ -396,6 +396,66 @@ html{scroll-behavior:auto}.app-shell{display:grid;grid-template-columns:218px mi
 .teaching-output[open]>.demo-text{margin-top:.7rem}
 .expert-rule-details{margin:.65rem 0;padding:.55rem .8rem;border:1px solid #dddccc;border-radius:8px}
 @media(max-width:600px){.teaching-summary{padding:.75rem}.teaching-step .teaching-decision{padding:.4rem .5rem}}
+
+/* V24: typography only. Use sensible CJK reading measures and avoid tiny trailing lines. */
+main :is(p,dd,li,summary,.unified-use,.unified-title,.route-option>span:last-child,.decision legend,.decision label,.lesson-jumps .quiet-link) {
+  text-wrap:pretty;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+main :is(h1,h2,h3,h4,h5,h6,.unified-title,.sectionhead>p) {
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+}
+#lesson-view .lesson-intro {
+  max-inline-size:min(100%,56em);
+  text-wrap:balance;
+  overflow-wrap:anywhere;
+  line-break:strict;
+}
+#lesson-view :is(.use-rule p,.beginner-steps p,.stepflow p,.teaching-context,.teaching-step p,.teaching-summary p,.demo-usage,.demo-provenance,.example-output p,.beginner-answer) {
+  text-wrap:balance;
+  line-break:strict;
+}
+#lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)) {
+  text-wrap:balance;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-break:strict;
+}
+main :is(pre,code,textarea,input) {
+  max-inline-size:100%;
+  min-inline-size:0;
+}
+main pre.raw-log,main pre:not(.demo-text) {
+  text-wrap:wrap;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+@media(max-width:810px){
+  #lesson-view .lesson-intro{max-inline-size:100%}
+  #lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)){text-wrap:pretty}
+}
+
+/* V24 measured follow-up: short card prose, analogies and evidence captions balance at their available width. */
+main :is(p,dd,li,summary,.unified-use,.unified-title,.route-option>span:last-child,.decision legend,.decision label){text-wrap:balance}
+#lesson-view :is(.demo-prompt,.lesson-intro,.lesson-engine){text-wrap:balance}
+@media(max-width:810px){#lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)){text-wrap:balance}}
+
+/* V24 narrow note lists: remove nested indentation; use the screen for readable text. */
+#lesson-view .actual-case .demo-prompt{max-inline-size:min(100%,52em)}
+@media(max-width:460px){
+ #lesson-view .actual-case :is(.demo-proof,.demo-evidence,.demo-input,.demo-process,.demo-context){padding-inline:9px}
+ #lesson-view .actual-case :is(.demo-proof,.demo-evidence) :is(ul,ol){padding-inline-start:18px}
+ #lesson-view .actual-case :is(.demo-prompt,.demo-text:not(.raw-log)){font-size:15px;max-inline-size:100%;padding-inline:8px}
+ #lesson-view .actual-case .demo-usage{font-size:15px}
+}
+
+/* Explicit logical lines are balanced independently; content and copy source remain verbatim. */
+#lesson-view pre.demo-prompt{white-space:normal}
+#lesson-view pre.demo-prompt>.prompt-line{display:block;white-space:pre-wrap;text-wrap:balance;overflow-wrap:anywhere;line-break:strict;min-height:1lh}
 </style></head><body><a href="#choose" class="skip">跳到任务导航</a><div class="app-shell"><nav class="app-rail" aria-label="工作区导航"><a href="#home" class="app-brand"><span aria-hidden="true">🥔</span><span>土豆工作室<small>离线学习与实练</small></span></a><div class="rail-links"><a href="#home" data-nav="home"><span>01</span> 首页</a><a href="#index" data-nav="index"><span>02</span> Skill 图鉴</a><a href="#lab" data-nav="lab"><span>03</span> 案例实练</a><a href="#builder" data-nav="builder"><span>04</span> 任务编写</a><a href="#acceptance" data-nav="acceptance"><span>05</span> 验收对账</a></div><p class="rail-note">单文件离线 · 切换工作区时保留当前输入</p></nav>
 <main id="workspace">
 <section class="hero" id="hero-view" data-view="home" aria-labelledby="top-title"><div class="hero-copy"><span class="tag">CL 安装版</span><h1 id="top-title">把事<em>做对。</em></h1><p class="lead">把 AI 的做事方法学会，用在自己的任务上。</p><div class="home-stats" aria-label="学习内容"><span><strong>30</strong> 项 Skill</span><span><strong>7</strong> 条原则</span><span><strong>6</strong> 个实练</span></div><a href="index.html" download="土豆工作室-离线工作区版.html" class="offline-link" id="offline">下载离线版</a></div><div class="hero-art"><svg viewBox="0 0 500 465" role="img" aria-label="一颗土豆沿着从想法驶向可核验结果的轨道"><defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#375a3f" opacity=".35"/></pattern></defs><g fill="none" stroke="#d5ed8b" opacity=".66"><ellipse cx="252" cy="223" rx="211" ry="120" transform="rotate(-24 252 223)" stroke-dasharray="3 6"/><ellipse cx="252" cy="223" rx="165" ry="152"/></g><path d="M150 108C212 63 260 108 307 123C357 139 390 167 379 224C371 271 341 311 287 340C242 364 188 345 153 308C120 274 92 230 102 187C109 153 122 131 150 108Z" fill="#d5ed8b" stroke="#162721" stroke-width="4"/><path d="M150 108C212 63 260 108 307 123C357 139 390 167 379 224C371 271 341 311 287 340C242 364 188 345 153 308C120 274 92 230 102 187C109 153 122 131 150 108Z" fill="url(#dots)"/><g fill="none" stroke="#2e533b" stroke-width="4" stroke-linecap="round"><path d="M148 179q14-13 28-3m119-26q11-9 23 1m18 100q11 1 16-8m-181 43q-8-2-12-14m66 27q24 10 42-12"/><path d="M206 218q9-13 18-10m45-7q11-10 21 0m-51 28q13 9 24-5"/></g><g fill="#f1eddf" font-family="monospace" font-size="13" font-weight="bold"><text x="37" y="70">01 / ASK</text><text x="355" y="82">02 / ROUTE</text><text x="330" y="392">03 / PROVE</text></g><path d="M422 218v42m-21-21h42M75 314v30m-15-15h30" stroke="#e3815f" stroke-width="3"/><circle cx="378" cy="323" r="9" fill="#ea805a"/></svg></div></section>
@@ -588,7 +648,7 @@ function buildBeginnerMechanics(id){
  overview.append(use);const flow=el('section',null,'lesson-flow');const stepsHeading=el('h3','实现步骤');stepsHeading.dataset.jump='steps';flow.append(stepsHeading);
  const list=el('ol',null,'beginner-steps');for(const [i,s] of x.steps.entries()){const li=el('li');const item=el('div');item.append(el('strong',s[0]),el('p',s[1]));li.append(el('span',String(i+1),'beginner-number'),item);list.append(li)}flow.append(list);overview.append(flow);if(people&&plan.kind==='core')overview.append(people);section.append(overview);
  const example=el('section',null,'beginner-example');example.dataset.jump='example';example.append(el('h4','提示语示例'),el('p','教学示例 · 未运行工具','tag demo-mode'));
- const columns=el('div',null,'example-columns'),promptCol=el('div',null,'example-input'),resultCol=el('div',null,'example-output');promptCol.append(el('h5','输入提示语'),el('pre',x.simplePrompt,'demo-text demo-prompt'));
+ const columns=el('div',null,'example-columns'),promptCol=el('div',null,'example-input'),resultCol=el('div',null,'example-output');promptCol.append(el('h5','输入提示语'),renderPromptLines(x.simplePrompt));
  const copy=el('button','复制这个提示语','pill');copy.type='button';copy.onclick=async()=>{try{await navigator.clipboard.writeText(x.simplePrompt);copy.textContent='已复制'}catch{const r=document.createRange();r.selectNodeContents(example.querySelector('pre'));const sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);copy.textContent='已选中，请按 Ctrl+C'}};promptCol.append(copy);
  resultCol.append(el('h5','背景与材料'),el('p',x.context),el('h5','示例输出'),el('p',x.result,'beginner-answer'));columns.append(promptCol,resultCol);example.append(columns);section.append(example);
  const more=el('details',null,'beginner-expert');more.dataset.jump='expert';more.append(el('summary','专业案例 · 完整输出与来源'));more.append(buildMechanics(id,true));section.append(more);
@@ -625,7 +685,7 @@ function buildRealCase(id){
    return btn;
  }
  const input=el('section',null,'case-part demo-input');
- input.append(el('h5','输入提示语'),el('p',p.usage,'demo-usage'),el('pre',p.prompt,'demo-text demo-prompt'));
+ input.append(el('h5','输入提示语'),el('p',p.usage,'demo-usage'),renderPromptLines(p.prompt));
  input.append(copyText(p.prompt,input,'复制最简提示语','demo-prompt-copy'),el('p',p.provenance,'hint demo-provenance'));
  box.append(input);
  const context=el('section',null,'case-part demo-context');
@@ -975,4 +1035,14 @@ $('brief-to-acceptance').onclick=()=>{
 };
 paintRoute(location.hash,false);
 
+
+function renderPromptLines(text){
+ const pre=el('pre',null,'demo-text demo-prompt');
+ String(text).split('\n').forEach((line,index)=>{
+  if(index)pre.append(document.createTextNode('\n'));
+  const span=el('span',line,'prompt-line');
+  pre.append(span);
+ });
+ return pre;
+}
 </script></body></html>
