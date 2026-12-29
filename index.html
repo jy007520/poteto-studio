@@ -399,26 +399,26 @@ html{scroll-behavior:auto}.app-shell{display:grid;grid-template-columns:218px mi
 
 /* V24: typography only. Use sensible CJK reading measures and avoid tiny trailing lines. */
 main :is(p,dd,li,summary,.unified-use,.unified-title,.route-option>span:last-child,.decision legend,.decision label,.lesson-jumps .quiet-link) {
-  text-wrap:pretty;
+  text-wrap:wrap;
   overflow-wrap:anywhere;
   word-break:normal;
 }
-main :is(h1,h2,h3,h4,h5,h6,.unified-title,.sectionhead>p) {
+main :is(h1,h2,h3,h4,h5,h6,.unified-title) {
   text-wrap:balance;
   overflow-wrap:anywhere;
 }
 #lesson-view .lesson-intro {
   max-inline-size:min(100%,56em);
-  text-wrap:balance;
+  text-wrap:wrap;
   overflow-wrap:anywhere;
   line-break:strict;
 }
 #lesson-view :is(.use-rule p,.beginner-steps p,.stepflow p,.teaching-context,.teaching-step p,.teaching-summary p,.demo-usage,.demo-provenance,.example-output p,.beginner-answer) {
-  text-wrap:balance;
+  text-wrap:wrap;
   line-break:strict;
 }
 #lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)) {
-  text-wrap:balance;
+  text-wrap:wrap;
   white-space:pre-wrap;
   overflow-wrap:anywhere;
   word-break:normal;
@@ -436,13 +436,13 @@ main pre.raw-log,main pre:not(.demo-text) {
 }
 @media(max-width:810px){
   #lesson-view .lesson-intro{max-inline-size:100%}
-  #lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)){text-wrap:pretty}
+  #lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)){text-wrap:wrap}
 }
 
 /* V24 measured follow-up: short card prose, analogies and evidence captions balance at their available width. */
-main :is(p,dd,li,summary,.unified-use,.unified-title,.route-option>span:last-child,.decision legend,.decision label){text-wrap:balance}
-#lesson-view :is(.demo-prompt,.lesson-intro,.lesson-engine){text-wrap:balance}
-@media(max-width:810px){#lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)){text-wrap:balance}}
+main :is(p,dd,li,summary,.unified-use,.unified-title,.route-option>span:last-child,.decision legend,.decision label){text-wrap:wrap}
+#lesson-view :is(.demo-prompt,.lesson-intro,.lesson-engine){text-wrap:wrap}
+@media(max-width:810px){#lesson-view :is(.demo-prompt,.demo-text:not(.raw-log)){text-wrap:wrap}}
 
 /* V24 narrow note lists: remove nested indentation; use the screen for readable text. */
 #lesson-view .actual-case .demo-prompt{max-inline-size:min(100%,52em)}
@@ -455,7 +455,7 @@ main :is(p,dd,li,summary,.unified-use,.unified-title,.route-option>span:last-chi
 
 /* Explicit logical lines are balanced independently; content and copy source remain verbatim. */
 #lesson-view pre.demo-prompt{white-space:normal}
-#lesson-view pre.demo-prompt>.prompt-line{display:block;white-space:pre-wrap;text-wrap:balance;overflow-wrap:anywhere;line-break:strict;min-height:1lh}
+#lesson-view pre.demo-prompt>.prompt-line{display:block;white-space:pre-wrap;text-wrap:wrap;overflow-wrap:anywhere;line-break:strict;min-height:1lh}
 
 /* V25: lab case teaching, preserves existing five workspaces and 37 lesson data. */
 #lab .lab-view{min-width:0}
@@ -507,6 +507,9 @@ main :is(p,dd,li,summary,.unified-use,.unified-title,.route-option>span:last-chi
  #lab .lab-list .choice small{display:none}
 }
 
+
+/* V32: ordinary Chinese prose and prompts wrap at the available container width. Titles alone balance. */
+main .unified-title {text-wrap:balance}
 </style></head><body><a href="#choose" class="skip">跳到任务导航</a><div class="app-shell"><nav class="app-rail" aria-label="工作区导航"><a href="#home" class="app-brand"><span aria-hidden="true">🥔</span><span>土豆工作室<small>离线学习与实练</small></span></a><div class="rail-links"><a href="#home" data-nav="home"><span>01</span> 首页</a><a href="#index" data-nav="index"><span>02</span> <b class="rail-index-normal">Skill 图鉴</b><b class="rail-index-back">返回图鉴</b></a><a href="#lab" data-nav="lab"><span>03</span> 案例实练</a><a href="#builder" data-nav="builder"><span>04</span> 任务编写</a><a href="#acceptance" data-nav="acceptance"><span>05</span> 验收对账</a></div><p class="rail-note">pstack · <a href="#index" data-noodle-filter>Noodle 课程</a></p></nav>
 <main id="workspace">
 <section class="hero" id="hero-view" data-view="home" aria-labelledby="top-title"><div class="hero-copy"><span class="tag">pstack + Noodle 学习版</span><h1 id="top-title">把事<em>做对。</em></h1><p class="lead">把 AI 的做事方法学会，用在自己的任务上。</p><div class="home-stats" aria-label="学习内容"><span><strong id="home-skill-count">36</strong> 项 Skill</span><span><strong id="home-principle-count">24</strong> 条原则</span><span><strong>6</strong> 个实练</span></div></div><div class="hero-art"><svg viewBox="0 0 500 465" role="img" aria-label="一颗土豆沿着从想法驶向可核验结果的轨道"><defs><pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.3" fill="#375a3f" opacity=".35"/></pattern></defs><g fill="none" stroke="#d5ed8b" opacity=".66"><ellipse cx="252" cy="223" rx="211" ry="120" transform="rotate(-24 252 223)" stroke-dasharray="3 6"/><ellipse cx="252" cy="223" rx="165" ry="152"/></g><path d="M150 108C212 63 260 108 307 123C357 139 390 167 379 224C371 271 341 311 287 340C242 364 188 345 153 308C120 274 92 230 102 187C109 153 122 131 150 108Z" fill="#d5ed8b" stroke="#162721" stroke-width="4"/><path d="M150 108C212 63 260 108 307 123C357 139 390 167 379 224C371 271 341 311 287 340C242 364 188 345 153 308C120 274 92 230 102 187C109 153 122 131 150 108Z" fill="url(#dots)"/><g fill="none" stroke="#2e533b" stroke-width="4" stroke-linecap="round"><path d="M148 179q14-13 28-3m119-26q11-9 23 1m18 100q11 1 16-8m-181 43q-8-2-12-14m66 27q24 10 42-12"/><path d="M206 218q9-13 18-10m45-7q11-10 21 0m-51 28q13 9 24-5"/></g><g fill="#f1eddf" font-family="monospace" font-size="13" font-weight="bold"><text x="37" y="70">01 / ASK</text><text x="355" y="82">02 / ROUTE</text><text x="330" y="392">03 / PROVE</text></g><path d="M422 218v42m-21-21h42M75 314v30m-15-15h30" stroke="#e3815f" stroke-width="3"/><circle cx="378" cy="323" r="9" fill="#ea805a"/></svg></div></section>
