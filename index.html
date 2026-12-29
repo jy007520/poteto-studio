@@ -640,10 +640,10 @@ function renderCatalog(forced=null,target=$('catalog')){
   const d=el('details',null,'card'),s=el('summary');d.dataset.skill=id;
   if(principleGuide[id]){d.classList.add('principle-card');s.append(el('span','原则 · '+principleGuide[id].label,'principle-card-name'));d.append(s,buildPrincipleLesson(id));frag.append(d);continue}
   s.append(el('code','$'+id));d.append(s,buildMechanics(id));
-  const ex=el('fieldset',null,'decision lesson-judgment');ex.dataset.jump='judgment';ex.append(el('legend','想一想：哪一种做法更可靠？'));
+  const ex=el('fieldset',null,'decision lesson-judgment');ex.dataset.jump='judgment';ex.append(el('legend',noodleById[id]?'想一想：'+noodleById[id].question:'想一想：哪一种做法更可靠？'));
   const generic=beginnerGuide[id]?.wrong??distractors[skills.findIndex(x=>x[1]===id)], good=beginnerGuide[id]?.quiz??specs[id][2], order=id.length%2===0?[good,generic]:[generic,good];
   const result=el('p',null,'hint lesson-judgment-feedback');result.setAttribute('aria-live','polite');
-  for(const [i,answer] of order.entries())radio(ex,'quiz-'+id,i,answer,()=>{result.textContent=(answer===good?'对。':'再想想。建议：')+good;result.dataset.correct=String(answer===good)});
+  for(const [i,answer] of order.entries())radio(ex,'quiz-'+id,i,answer,()=>{result.textContent=noodleById[id]?(answer===good?'对。':'再想想。')+noodleById[id].answer:(answer===good?'对。':'再想想。建议：')+good;result.dataset.correct=String(answer===good)});
   d.append(ex,result);frag.append(d)
  }
  target.replaceChildren(frag)
